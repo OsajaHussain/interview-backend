@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight - AI Interview Prep</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f6bff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f7f7f5;--line:#e9e9e6;--text:#2b2a27;--muted:#76756f;--blue:#2f6bff;--blue2:#e8efff;--green:#2fa36b;--green2:#e3f6ec;--amber:#d98a00;--amber2:#fff1d6;--red:#e0485a;--red2:#fde7ea;--purple:#7c5cff;
+--h:'Plus Jakarta Sans',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--b);line-height:1.65;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,255,255,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);animation:down .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes down{from{transform:translateY(-100%)}}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-family:var(--h);font-weight:800;font-size:1.25rem;display:flex;gap:10px;align-items:center}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;position:relative}
+.logo::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(.55)}}
+.links{display:flex;gap:26px;align-items:center;font-size:.92rem;color:var(--muted)}
+.links a{color:inherit;text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--blue);transition:width .3s}
+.links a:hover::after{width:100%}.links a:hover{color:var(--text)}
+@media(max-width:700px){.links a{display:none}}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 24px;font-weight:600;font-size:1rem;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(47,107,255,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,107,255,.38)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.sm{padding:8px 16px;font-size:.88rem}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:move 12s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#dbe6ff;top:-80px;right:-60px}
+.b2{width:360px;height:360px;background:#e4dcff;bottom:-100px;left:-80px;animation-delay:-6s}
+.b3{width:260px;height:260px;background:#d9f5e7;top:40%;left:42%;animation-delay:-3s}
+@keyframes move{to{transform:translate(70px,50px) scale(1.2)}}
+.shape{position:absolute;opacity:.9;animation:bob 6s ease-in-out infinite}
+.s1{top:18%;left:6%;width:46px;height:46px;border-radius:14px;background:var(--amber2);transform:rotate(14deg)}
+.s2{bottom:16%;left:46%;width:30px;height:30px;border-radius:50%;background:var(--green2);animation-delay:-2s}
+.s3{top:24%;right:8%;width:40px;height:40px;border-radius:12px;background:var(--red2);animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-22px) rotate(20deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.demo{display:none}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--blue2);color:var(--blue);padding:6px 14px;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:22px;animation:pop .6s .2s both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+h1{font-family:var(--h);font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.07;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:wd .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wd{to{opacity:1;transform:none}}
+.hl{position:relative;color:var(--blue)}
+.hl::after{content:"";position:absolute;left:0;bottom:2px;height:.22em;width:100%;background:var(--amber2);z-index:-1;transform-origin:left;transform:scaleX(0);animation:ul 1s 1.4s forwards}
+@keyframes ul{to{transform:scaleX(1)}}
+.lead{font-size:1.1rem;color:var(--muted);max-width:50ch;margin-bottom:30px;animation:fu .8s 1s both}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:fu .8s 1.2s both}
+.stats{display:flex;gap:36px;margin-top:40px;flex-wrap:wrap;animation:fu .8s 1.4s both}
+.stats b{display:block;font-family:var(--h);font-size:1.9rem}.stats span{font-size:.85rem;color:var(--muted)}
+/* chat demo */
+.demo{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(30,30,60,.12);animation:fl 6s ease-in-out infinite,in .9s .6s both;min-height:400px}
+@keyframes fl{50%{transform:translateY(-12px)}}@keyframes in{from{opacity:0;transform:translateX(60px)}}
+.dh{display:flex;gap:6px;margin-bottom:16px}.dh i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dh i:nth-child(1){background:#ff6b6b}.dh i:nth-child(2){background:#ffc14d}.dh i:nth-child(3){background:#4cd697}
+.msg{max-width:88%;padding:11px 15px;border-radius:16px;margin-bottom:12px;font-size:.93rem;opacity:0;transform:translateY(14px) scale(.96);transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.msg.show{opacity:1;transform:none}
+.ai{background:var(--soft)}.me{background:var(--blue);color:#fff;margin-left:auto}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:#b9b8b2;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-5px);background:var(--blue)}}
+.score{display:flex;gap:14px;align-items:center;background:var(--green2);border-radius:16px;padding:14px;opacity:0;transform:scale(.8);transition:all .6s cubic-bezier(.3,1.5,.5,1)}
+.score.show{opacity:1;transform:none}
+.score b{font-family:var(--h);font-size:2rem;color:var(--green)}
+.score small{color:var(--muted);display:block;font-size:.8rem}
+/* marquee */
+.mq{border-block:1px solid var(--line);background:var(--soft);overflow:hidden;padding:16px 0}
+.track{display:flex;gap:14px;width:max-content;animation:mqa 28s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+@keyframes mqa{to{transform:translateX(-50%)}}
+.tag{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 18px;font-size:.9rem;white-space:nowrap}
+section{padding:90px 0}
+h2{font-family:var(--h);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.sub{color:var(--muted);max-width:56ch;margin-bottom:44px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.f:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 44px rgba(30,30,60,.1);border-color:var(--blue)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px;transition:transform .4s}
+.f:hover .ic{transform:rotate(-12deg) scale(1.15)}
+.f h3{font-family:var(--h);margin-bottom:6px}.f p{color:var(--muted);font-size:.93rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;position:relative}
+.stp{background:var(--soft);border-radius:18px;padding:28px}
+.stp .n{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--h);font-weight:800;margin-bottom:14px}
+.stp p{color:var(--muted);font-size:.93rem}
+.band{background:linear-gradient(120deg,#e8efff,#efe9ff,#e3f6ec);background-size:200% 200%;animation:gr 8s ease infinite;border-radius:26px;padding:60px 30px;text-align:center}
+@keyframes gr{50%{background-position:100% 50%}}
+footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line)}
+.rv{opacity:0;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.up{transform:translateY(40px)}.rv.lf{transform:translateX(-50px)}.rv.rt{transform:translateX(50px)}.rv.sc{transform:scale(.88)}
+.rv.in{opacity:1;transform:none}
+
+/* scroll progress + nav shadow */
+addEventListener('scroll',()=>{const h=document.documentElement;$('sp').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';$('nv').classList.toggle('sc',h.scrollTop>10)},{passive:true});
+/* mouse parallax + tilt */
+const hero=document.querySelector('.hero'),dm=document.querySelector('.demo');
+hero.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ document.querySelectorAll('.blob').forEach((b,i)=>b.style.translate=`${x*(i+1)*40}px ${y*(i+1)*40}px`);
+ document.querySelectorAll('.shape').forEach((b,i)=>b.style.translate=`${x*-(i+2)*30}px ${y*-(i+2)*30}px`);
+ dm.style.rotate=`y ${x*10}deg`});
+hero.addEventListener('mouseleave',()=>dm.style.rotate='y 0deg');
+/* card spotlight glow */
+document.querySelectorAll('.f').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+/* scroll counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.c;let v=0;const t=setInterval(()=>{el.textContent=++v;if(v>=to)clearInterval(t)},120)}),{threshold:.6});
+document.querySelectorAll('[data-c]').forEach(el=>co.observe(el));
+/* faq */
+document.querySelectorAll('.q1 button').forEach(b=>b.onclick=()=>{const p=b.parentElement,o=p.classList.contains('open');document.querySelectorAll('.q1').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open')});
+/* app */
+#app{position:fixed;inset:0;z-index:50;background:var(--soft);overflow-y:auto;display:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app.on{display:block;animation:appin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes appin{from{opacity:0;transform:translateY(40px)}}
+.atop{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:20px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.grid{display:grid;grid-template-columns:1fr 300px;gap:20px;padding-bottom:50px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.stage{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;min-height:470px;box-shadow:0 10px 40px rgba(30,30,60,.06)}
+.stage>*{animation:sl .5s cubic-bezier(.2,.8,.2,1) both}
+.stage>*:nth-child(2){animation-delay:.08s}.stage>*:nth-child(3){animation-delay:.16s}.stage>*:nth-child(4){animation-delay:.24s}
+@keyframes sl{from{opacity:0;transform:translateX(40px)}}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;animation:fu .6s both}
+.box:nth-child(2){animation-delay:.1s}.box:nth-child(3){animation-delay:.2s}
+.box h3{font-family:var(--h);font-size:.95rem;margin-bottom:2px}.box p.s{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.meta{display:flex;gap:10px;align-items:center;margin-bottom:16px;font-size:.85rem;color:var(--muted)}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:600;font-size:.78rem}
+.easy{background:var(--green2);color:var(--green)}.mid{background:var(--amber2);color:var(--amber)}.hard{background:var(--red2);color:var(--red)}
+.q{font-family:var(--h);font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+textarea{width:100%;min-height:150px;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;resize:vertical;transition:border-color .2s,box-shadow .2s}
+textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue2);background:#fff}
+.row{display:flex;gap:12px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--muted)}
+.load{display:flex;gap:8px;align-items:center;justify-content:center;min-height:300px;flex-direction:column;color:var(--muted)}
+.result{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;flex:none;position:relative}.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--h);font-size:2.6rem;font-weight:800}
+.ring small{font-size:1rem;color:var(--muted)}
+.fb{flex:1;min-width:220px}.fb p{margin-bottom:12px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.85rem}
+.path b{background:var(--blue2);color:var(--blue);padding:4px 12px;border-radius:8px;font-weight:600;animation:pop .5s both}
+.path i{color:var(--muted);font-style:normal}
+.warn{color:var(--red);font-weight:600;font-size:.9rem}
+.queue{display:flex;gap:6px;flex-wrap:wrap}
+.qp{padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:.8rem;transition:all .4s}
+.qp.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600;transform:scale(1.08)}.qp.done{opacity:.45;text-decoration:line-through}
+.stack{display:flex;flex-direction:column-reverse;gap:5px}
+.stack div{background:var(--soft);border-left:3px solid var(--blue);border-radius:6px;padding:5px 10px;font-size:.78rem;display:flex;justify-content:space-between;gap:8px;animation:sl .5s both}
+.stack em{font-style:normal;font-weight:700}.empty{font-size:.8rem;color:var(--muted)}
+.big{font-family:var(--h);font-size:4.4rem;line-height:1;font-weight:800;color:var(--blue)}
+.hist{font-size:.85rem;display:grid;gap:7px;margin-top:8px}.hist div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.err{color:var(--red);margin-top:14px;font-size:.9rem}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.rv{opacity:1;transform:none}.msg,.score{opacity:1;transform:none}h1 .w{opacity:1;transform:none}}
+
+#sp{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));z-index:60}
+nav.sc{box-shadow:0 8px 30px rgba(30,30,60,.08)}
+.demo{transform-style:preserve-3d;will-change:transform}
+.f{position:relative;overflow:hidden}
+.f::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(47,107,255,.12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.f:hover::before{opacity:1}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:10px}
+.nm{background:linear-gradient(160deg,#fff,var(--soft));border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.nm b{display:block;font-family:var(--h);font-size:2.8rem;line-height:1;color:var(--blue);letter-spacing:-.03em}
+.nm span{color:var(--muted);font-size:.9rem}
+.faq{max-width:760px}
+.q1{border-bottom:1px solid var(--line)}
+.q1 button{width:100%;text-align:left;background:none;border:0;padding:20px 0;font-family:var(--h);font-weight:700;font-size:1.05rem;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.q1 button i{font-style:normal;font-size:1.5rem;color:var(--blue);transition:transform .35s}
+.q1.open button i{transform:rotate(45deg)}
+.q1 div{max-height:0;overflow:hidden;color:var(--muted);transition:max-height .45s cubic-bezier(.2,.8,.2,1),padding .45s}
+.q1.open div{max-height:200px;padding-bottom:20px}
+.hl2{background:linear-gradient(100deg,var(--blue),var(--purple),#ff6b9d,var(--blue));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 5s linear infinite}
+@keyframes gs{to{background-position:250% 0}}
+.btn.big2{padding:16px 34px;font-size:1.05rem;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 10px 40px rgba(47,107,255,.55)}}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;font-weight:600;color:var(--muted);transition:all .25s}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue2);background:#fff}
+.fld textarea{min-height:90px}
+.up{display:inline-block;border:1.5px dashed var(--line);border-radius:12px;padding:10px 16px;font-size:.88rem;color:var(--muted);cursor:pointer;transition:all .25s}
+.up:hover{border-color:var(--blue);color:var(--blue)}
+.up input{display:none}
+.skel{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--soft),#ececea,var(--soft));background-size:200% 100%;animation:sk 1.2s linear infinite;margin:10px 0}
+@keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div id="sp"></div>
+<nav id="nv"><div class="wrap">
+  <div class="brand"><span class="logo"></span>Spotlight</div>
+  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><button class="btn sm" data-open>Start free</button></div>
+</div></nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="wrap">
+    <div>
+      <div class="badge">&#10024; Gemini AI scores every answer</div>
+      <h1 id="h1">Practice the interview <span class="hl">before it counts.</span></h1>
+      <p class="lead">Real questions from easy to hard, instant scores, and a study path for every weak spot. Answer in English, Urdu or Roman Urdu.</p>
+      <div class="cta"><button class="btn big2" data-open>Start interview</button><a href="#how" class="btn ghost" style="text-decoration:none;display:inline-block">See how it works</a></div>
+      <div class="stats"><div><b data-n="10">0</b><span>Score out of</span></div><div><b data-n="3">0</b><span>Difficulty levels</span></div><div><b data-n="7">0</b><span>Data structures</span></div></div>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="dh"><i></i><i></i><i></i></div>
+      <div id="dm"></div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="track" id="trk"></div></div>
+
+<section id="features"><div class="wrap">
+  <h2 class="rv up">Everything a coach does, minus the waiting.</h2>
+  <p class="sub rv up">Built on classic data structures, so every feature is fast and easy to explain.</p>
+  <div class="feat">
+    <div class="f rv lf"><div class="ic" style="background:var(--amber2)">&#9889;</div><h3>Instant AI scoring</h3><p>Gemini reads your answer and returns a score out of 10 with clear feedback.</p></div>
+    <div class="f rv up"><div class="ic" style="background:var(--blue2)">&#128200;</div><h3>Easy to hard</h3><p>Questions sit in a BST by difficulty, sorted with Merge Sort and served from a Queue.</p></div>
+    <div class="f rv up"><div class="ic" style="background:var(--green2)">&#128506;</div><h3>Smart study paths</h3><p>A topic Graph walks back through prerequisites so you know what to learn first.</p></div>
+    <div class="f rv rt"><div class="ic" style="background:var(--red2)">&#128190;</div><h3>Results saved</h3><p>Every answer and score is stored in MongoDB, so progress never disappears.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:#fff;padding-top:0"><div class="wrap">
+  <h2 class="rv up">Three steps. About five minutes.</h2>
+  <p class="sub rv up">No sign-up needed to try it.</p>
+  <div class="steps">
+    <div class="stp rv sc"><div class="n">1</div><h3>Get a question</h3><p>Start easy and climb to the hard ones.</p></div>
+    <div class="stp rv sc"><div class="n">2</div><h3>Answer in your words</h3><p>Roman Urdu is fine. Feedback comes back in clear English.</p></div>
+    <div class="stp rv sc"><div class="n">3</div><h3>Learn from the score</h3><p>See your score, feedback and a study path.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="rv up">Built for results.</h2>
+  <p class="sub rv up">What you get every time you practise.</p>
+  <div class="nums">
+    <div class="nm rv sc"><b data-c="10">0</b><span>Score out of ten</span></div>
+    <div class="nm rv sc"><b data-c="3">0</b><span>Levels, easy to hard</span></div>
+    <div class="nm rv sc"><b data-c="5">0</b><span>Seconds to get feedback</span></div>
+    <div class="nm rv sc"><b data-c="3">0</b><span>Languages understood</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="rv up">Questions, answered.</h2>
+  <p class="sub rv up">Quick answers before you start.</p>
+  <div class="faq rv up" id="faq">
+    <div class="q1"><button>Do I need to sign up?<i>+</i></button><div>No. Open the interview and start answering straight away.</div></div>
+    <div class="q1"><button>Can I answer in Urdu?<i>+</i></button><div>Yes. Write in English, Urdu or Roman Urdu. Feedback always comes back in clear English.</div></div>
+    <div class="q1"><button>How is my answer scored?<i>+</i></button><div>Gemini AI reads your answer against the question and gives a score out of 10 with short feedback.</div></div>
+    <div class="q1"><button>What happens if I score low?<i>+</i></button><div>You get a study path built from a topic graph, listing what to learn first.</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="band rv sc">
+  <h2>Ready when you are.</h2><p class="sub" style="margin:0 auto 24px">Your first mock interview is one click away.</p>
+  <button class="btn" data-open>Start interview</button>
+</div></div></section>
+<footer>Spotlight</footer>
+
+<div id="app" role="dialog" aria-label="Interview"><div class="wrap">
+  <div class="atop"><div class="brand"><span class="logo"></span>Spotlight</div><button class="btn ghost sm" id="close">Back to home</button></div>
+  <div class="prog"><i id="pg"></i></div>
+  <div class="grid">
+    <main class="stage" id="stage" aria-live="polite"></main>
+    <aside class="side">
+      <div class="box"><h3>Question line</h3><p class="s">Sorted with Merge Sort, served from a Queue.</p><div class="queue" id="queue"></div></div>
+      <div class="box"><h3>Answered so far</h3><p class="s">Newest on top, like a Stack.</p><div class="stack" id="stack"></div></div>
+      <div class="box"><h3>Tip</h3><p class="s" style="margin:0">Explain with an example. Short answers score low.</p></div>
+    </aside>
+  </div>
+</div></div>
+
+<script>
+const API=location.protocol==='file:'?'http://localhost:8081':'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DIFFS=[2,5,8];
+const level=d=>d<=3?['Easy','easy']:d<=6?['Medium','mid']:['Hard','hard'];
+
+/* headline word reveal */
+(function(){const h=$('h1');const out=[];let i=0;
+ h.childNodes.forEach(n=>{const hl=n.nodeType===1;const t=n.textContent.trim().split(/\s+/);
+  const w=t.map(x=>`<span class="w" style="animation-delay:${.2+.09*i++}s">${x}</span>`).join(' ');
+  out.push(hl?`<span class="hl hl2">${w}</span>`:w)});
+ h.innerHTML=out.join(' ')})();
+/* counters */
+document.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n;let v=0;setTimeout(()=>{const t=setInterval(()=>{el.textContent=++v;if(v>=to)clearInterval(t)},140)},1500)});
+/* marquee */
+const topics=['Java OOP','Polymorphism','Constructors','Interfaces','Data Structures','Algorithms','Stacks','Queues','Binary Trees','Graphs','Sorting','HR Questions'];
+$('trk').innerHTML=[...topics,...topics].map(t=>`<span class="tag">${t}</span>`).join('');
+/* chat demo loop */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function demo(){
+  const box=$('dm');
+  for(;;){
+    box.innerHTML='';
+    const add=(c,h)=>{const d=document.createElement('div');d.className='msg '+c;d.innerHTML=h;box.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('show')));return d};
+    add('ai','What is polymorphism?');await sleep(1400);
+    const m=add('me','<span class="typing"><i></i><i></i><i></i></span>');await sleep(1200);
+    m.innerHTML='One thing, many forms. A method behaves differently per object.';await sleep(1200);
+    const t=add('ai','<span class="typing"><i></i><i></i><i></i></span>');await sleep(1300);
+    t.innerHTML='Good clear start. Add one real example to reach full marks.';await sleep(800);
+    const s=document.createElement('div');s.className='score';s.innerHTML='<b>8/10</b><div>Strong answer<small>Next: Interfaces</small></div>';box.appendChild(s);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('show')));await sleep(4200);
+  }
+}
+demo();
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*100+'ms';io.observe(el)});
+/* ripple */
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=document.createElement('span');const R=b.getBoundingClientRect(),s=Math.max(R.width,R.height);
+ r.className='rip';r.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-R.left-s/2}px;top:${e.clientY-R.top-s/2}px`;b.appendChild(r);setTimeout(()=>r.remove(),600)});
+function confetti(){const cols=['#2f6bff','#7c5cff','#2fa36b','#ffb020','#e0485a'];
+ for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%5]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.5}s;border-radius:${i%2?'50%':'2px'}`;document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+
+/* app */
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('app').classList.add('on');document.body.style.overflow='hidden';intro()});
+$('close').onclick=()=>{$('app').classList.remove('on');document.body.style.overflow=''};
+async function api(p,m='GET',b){const r=await fetch(API+p,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error(r.status);return r.json()}
+let st={cur:null,done:[],sum:0,n:3,job:''};
+const level2=d=>d<=3?['Easy','easy']:d<=7?['Medium','mid']:['Hard','hard'];
+function side(){
+  $('queue').innerHTML=Array.from({length:st.n},(_,i)=>{const k=i+1,on=st.cur&&st.cur.number===k,dn=st.done.length>=k;
+    return `<span class="qp ${on?'on':dn?'done':''}">Q${k}</span>`}).join('');
+  $('stack').innerHTML=st.done.length?st.done.map(a=>`<div><span>${esc(a.question.length>28?a.question.slice(0,28)+'...':a.question)}</span><em>${a.score}/10</em></div>`).join(''):'<span class="empty">Nothing yet.</span>';
+  $('pg').style.width=(st.done.length/st.n*100)+'%';
+}
+function intro(tab){
+  st={cur:null,done:[],sum:0,n:3,job:''};side();tab=tab||'job';
+  $('stage').innerHTML=`<div class="tabs"><button class="${tab==='job'?'on':''}" id="t1">Prepare for a job</button><button class="${tab==='quick'?'on':''}" id="t2">Quick Java round</button></div>`+
+  (tab==='job'?`<h2 style="font-size:1.6rem">Tell us about the job</h2><p class="sub" style="margin-bottom:18px">AI builds an interview from the job and your resume.</p>
+   <label class="fld"><span>Job title</span><input id="jt" placeholder="e.g. Java Developer"></label>
+   <label class="fld"><span>Job requirements</span><textarea id="jr" placeholder="Skills and responsibilities from the job post"></textarea></label>
+   <label class="fld"><span>Your resume (optional)</span><textarea id="rs" placeholder="Paste your resume text here"></textarea></label>
+   <label class="up">Or upload a .txt resume<input type="file" id="rf" accept=".txt,.md,text/plain"></label>
+   <div class="row"><button class="btn" id="go">Create my interview</button></div><div class="err" id="err"></div>`
+  :`<h2 style="font-size:1.6rem">Quick Java round</h2><p class="sub">Three Java questions, easy to hard.</p><button class="btn" id="go">Begin</button><div class="err" id="err"></div>`);
+  $('t1').onclick=()=>intro('job');$('t2').onclick=()=>intro('quick');
+  if(tab==='job'){$('rf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('rs').value=String(r.result).slice(0,3000)};r.readAsText(f)};
+    $('go').onclick=()=>{const jt=$('jt').value.trim();if(!jt){$('err').textContent='Please enter a job title.';return}
+      begin('/api/interview/custom',{jobTitle:jt,requirements:$('jr').value,resume:$('rs').value},jt)}}
+  else $('go').onclick=()=>begin('/api/interview/start',null,'Java');
+}
+async function begin(path,body,job){
+  st.job=job;
+  $('stage').innerHTML=`<h2 style="font-size:1.5rem">Building your interview...</h2><p class="sub">The AI is reading the job${body&&body.resume?' and your resume':''}.</p><div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:85%"></div>`;
+  try{const q=await api(path,'POST',body||undefined);if(q.error)throw new Error(q.error);st.n=q.total;ask(q)}
+  catch(e){intro(path.includes('custom')?'job':'quick');$('err').textContent='Could not start. Check the backend is running on port 8081 and the Gemini key is set, then try again.'}
+}
+function ask(q){
+  st.cur=q;side();const [n,c]=level2(q.difficulty);
+  $('stage').innerHTML=`<div class="meta"><span class="chip ${c}">${n}</span><span>Question ${q.number} of ${q.total}</span>${q.topic?`<span class="chip" style="background:var(--blue2);color:var(--blue)">${esc(q.topic)}</span>`:''}</div><div class="q">${esc(q.question)}</div><textarea id="ans" placeholder="Type your answer here..." aria-label="Your answer"></textarea><div class="row"><button class="btn" id="send">Submit answer</button><span class="hint">Ctrl + Enter also submits</span></div><div class="err" id="err"></div>`;
+  const t=$('ans');t.focus();t.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')submit()};$('send').onclick=submit;
+}
+async function submit(){
+  const v=$('ans').value.trim();
+  if(!v){$('err').textContent='Write an answer first, even a short one.';return}
+  const keep=st.cur;
+  $('stage').innerHTML=`<div class="load"><span class="typing"><i></i><i></i><i></i></span><p>AI is evaluating your answer...</p></div>`;
+  try{const r=await api('/api/interview/answer','POST',{answer:v});
+    st.sum+=r.score;st.done.unshift({question:keep.question,score:r.score});side();result(r)}
+  catch(e){ask(keep);$('ans').value=v;$('err').textContent='Evaluation failed. Check the Gemini key and try again.'}
+}
+function result(r){
+  const col=r.score>=7?'var(--green)':r.score>=5?'var(--amber)':'var(--red)',C=2*Math.PI*62;
+  const fb=String(r.feedback).replace(/^Score:\s*\d+\/10\.?\s*/i,'').replace(/^Feedback:\s*/i,'');
+  const path=r.learningPath&&r.learningPath.length?`<p class="warn">Weak spot. Study in this order:</p><div class="path">${r.learningPath.map((p,i)=>`<b style="animation-delay:${.8+i*.18}s">${esc(p)}</b>`).join('<i>&rarr;</i>')}</div>`:'';
+  const last=st.done.length>=st.n;
+  $('stage').innerHTML=`<div class="result"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="62" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg><div class="num"><span id="cn">0</span><small>/10</small></div></div><div class="fb"><p>${esc(fb)}</p>${path}</div></div><div class="row"><button class="btn" id="nx">${last?'See my report':'Next question'}</button></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('arc').style.strokeDashoffset=C*(1-r.score/10)));
+  let v=0;const t=setInterval(()=>{if(v>=r.score){clearInterval(t);return}$('cn').textContent=++v},110);
+  if(r.score>=7)confetti();$('nx').onclick=next;
+}
+async function next(){try{const q=await api('/api/interview/next');q.finished?final():ask(q)}catch(e){final()}}
+function final(){
+  st.cur=null;side();const max=st.n*10,p=Math.round(st.sum/max*100);
+  const m=p>=70?'Strong performance. You are close to interview ready.':p>=40?'Decent base. Revise the weak topics and try again.':'Good start. Follow the study paths and come back stronger.';
+  $('stage').innerHTML=`<p class="sub" style="margin-bottom:6px">Your report${st.job?' for '+esc(st.job):''}</p><div class="big" id="bg">0/${max}</div><p class="sub" style="margin:14px 0 18px">${m}</p><div class="hist">${st.done.slice().reverse().map(a=>`<div><span>${esc(a.question)}</span><b>${a.score}/10</b></div>`).join('')}</div><div class="row"><button class="btn" id="again">New interview</button></div>`;
+  let v=0;const t=setInterval(()=>{if(v>=st.sum){clearInterval(t);return}$('bg').textContent=++v+'/'+max},60);
+  if(p>=70)confetti();$('again').onclick=()=>intro();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
