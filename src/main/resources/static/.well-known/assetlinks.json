@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.snapdeploy.containers.interview_backend_acd23.twa",
+        "sha256_cert_fingerprints": ["8C:21:B9:C1:4D:B5:C7:64:61:E9:6A:D0:32:FE:38:40:8A:F5:5F:0B:FA:AB:88:B2:06:18:38:17:37:9C:54:39"]
+      }
+    }]
